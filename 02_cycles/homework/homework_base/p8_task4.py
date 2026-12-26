@@ -15,32 +15,48 @@
 
 def write_lines(path: str, lines: list[str]) -> None:
     """Записать строки в файл, каждая с переводом строки."""
-    # TODO: реализовать
-    pass
+    with open(path, "w", encoding="utf-8") as file:
+        for line in lines:
+            file.write(line + "\n")
 
 
 def read_lines(path: str) -> list[str]:
     """Прочитать строки файла без символов перевода строки."""
-    # TODO: реализовать
-    pass
+    with open(path, "r", encoding="utf-8") as file:
+        return [line.rstrip("\n") for line in file]
 
 
 def count_nonempty(path: str) -> int:
     """Число непустых строк в файле."""
-    # TODO: реализовать
-    pass
+    lines = read_lines(path)
+    return sum(1 for line in lines if line.strip())
 
 
 def append_line(path: str, line: str) -> None:
     """Дописать строку в конец файла."""
-    # TODO: реализовать
-    pass
+    with open(path, "a", encoding="utf-8") as file:
+        file.write(line + "\n")
 
 
 def first_word_counts(path: str) -> dict[str, int]:
     """{первое слово: количество строк} по непустым строкам."""
-    # TODO: реализовать
-    pass
+    result = {}
+
+    lines = read_lines(path)
+
+    for line in lines:
+        words = line.split()
+
+        if words:
+            first_word = words[0]
+
+            if first_word in result:
+                result[first_word] += 1
+            else:
+                result[first_word] = 1
+
+    return result
+
 
 
 # ============================================================

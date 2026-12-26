@@ -13,28 +13,28 @@
 
 
 def above_zero(temps):
-    # TODO
-    pass
+    # Вернуть температуры выше 0
+    return [x for x in temps if x > 0]
 
 
 def total(temps):
-    # TODO
-    pass
+    # Вернуть сумму температур
+    return sum(temps)
 
 
 def average(temps):
-    # TODO
-    pass
+    # Вернуть среднее арифметическое
+    return sum(temps) / len(temps)
 
 
 def below_minus_ten(temps):
-    # TODO
-    pass
+    # Посчитать температуры ниже -10
+    return sum(1 for x in temps if x < -10)
 
 
 def rounded(temps):
-    # TODO
-    pass
+    # Округлить температуры до целых
+    return [int(x) for x in temps]
 
 
 if __name__ == "__main__":

@@ -12,28 +12,32 @@
 
 
 def messages(logs):
-    # TODO
-    pass
+    # Вернуть список сообщений
+    return [log.split(":", 1)[1] for log in logs]
 
 
 def levels(logs):
-    # TODO
-    pass
+    # Вернуть список уровней
+    return [log.split(":", 1)[0] for log in logs]
 
 
 def error_count(logs):
-    # TODO
-    pass
+    # Посчитать записи уровня ERROR
+    return sum(1 for log in logs if log.split(":", 1)[0] == "ERROR")
 
 
 def long_messages(logs):
-    # TODO
-    pass
+    # Вернуть сообщения длиной больше 5
+    return [
+        log.split(":", 1)[1]
+        for log in logs
+        if len(log.split(":", 1)[1]) > 5
+    ]
 
 
 def has_error(logs):
-    # TODO
-    pass
+    # Проверить наличие хотя бы одной ошибки
+    return any(log.startswith("ERROR:") for log in logs)
 
 
 if __name__ == "__main__":

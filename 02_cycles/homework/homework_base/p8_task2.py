@@ -22,32 +22,75 @@
 
 def all_tags(supplies: dict[str, set[str]]) -> set[str]:
     """Объединение всех тегов."""
-    # TODO: реализовать
-    pass
+    result = set()
+
+    for tags in supplies.values():
+        result = result | tags
+
+    return result
 
 
 def common_tags(supplies: dict[str, set[str]]) -> set[str]:
     """Пересечение тегов всех поставок."""
-    # TODO: реализовать
-    pass
+    if not supplies:
+        return set()
+
+    result = None
+
+    for tags in supplies.values():
+        if result is None:
+            result = tags.copy()
+        else:
+            result = result & tags
+
+    return result
 
 
 def most_common_tag(supplies: dict[str, set[str]]) -> tuple[str, int]:
     """Самый частый тег и число поставок с ним."""
-    # TODO: реализовать
-    pass
+    counts = {}
+
+    for tags in supplies.values():
+        for tag in tags:
+            if tag in counts:
+                counts[tag] += 1
+            else:
+                counts[tag] = 1
+
+    if not counts:
+        return ("", 0)
+
+    tag = min(counts, key=lambda x: (-counts[x], x))
+
+    return (tag, counts[tag])
 
 
 def supplies_with_fruit(supplies: dict[str, set[str]]) -> list[str]:
     """Поставки с тегом 'fruit' в порядке ключей."""
-    # TODO: реализовать
-    pass
+    result = []
+
+    for index, key in enumerate(supplies):
+        if "fruit" in supplies[key]:
+            result.append(key)
+
+    return result
 
 
 def unique_tag_counts(supplies: dict[str, set[str]]) -> dict[str, int]:
-    """Сколько уникальных (только у этой поставки) тегов у каждой поставки."""
-    # TODO: реализовать
-    pass
+    """Количество тегов, которые есть только у одной поставки."""
+    result = {}
+
+    for name, tags in supplies.items():
+        other_tags = set()
+
+        for other_name, other in supplies.items():
+            if name != other_name:
+                other_tags = other_tags | other
+
+        unique_tags = tags - other_tags
+        result[name] = len(unique_tags)
+
+    return result
 
 
 # ============================================================

@@ -20,32 +20,29 @@ import re
 
 def hw_5_1_keys(data: str) -> list[str]:
     """Вернуть список ключей."""
-    # TODO: реализовать
-    pass
+    return [item.split("=", 1)[0] for item in data.split(";")]
 
 
 def hw_5_2_values(data: str) -> list[str]:
     """Вернуть список значений."""
-    # TODO: реализовать
-    pass
+    return [item.split("=", 1)[1] for item in data.split(";")]
 
 
 def hw_5_3_all_nonempty(data: str) -> bool:
     """Вернуть True, если все значения непустые."""
-    # TODO: реализовать
-    pass
+    values = hw_5_2_values(data)
+    return all(value != "" for value in values)
 
 
 def hw_5_4_has_digit(data: str) -> bool:
     """Вернуть True, если в строке есть хотя бы одна цифра."""
-    # TODO: реализовать
-    pass
+    return bool(re.search(r"\d", data))
 
 
 def hw_5_5_keys_latin(data: str) -> bool:
     """Вернуть True, если все ключи — только латинские буквы."""
-    # TODO: реализовать
-    pass
+    keys = hw_5_1_keys(data)
+    return all(re.fullmatch(r"[a-zA-Z]+", key) for key in keys)
 
 
 # ============================================================
@@ -54,6 +51,7 @@ def hw_5_5_keys_latin(data: str) -> bool:
 
 if __name__ == "__main__":
     data = "name=Ira;age=20;city=Moscow"
+
     assert hw_5_1_keys(data) == ["name", "age", "city"]
     assert hw_5_2_values(data) == ["Ira", "20", "Moscow"]
     assert hw_5_3_all_nonempty(data) is True

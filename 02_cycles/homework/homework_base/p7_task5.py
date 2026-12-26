@@ -12,28 +12,28 @@
 
 
 def flat(grades):
-    # TODO
-    pass
+    # Вернуть плоский список всех оценок
+    return [grade for student in grades for grade in student]
 
 
 def total(grades):
-    # TODO
-    pass
+    # Вернуть сумму всех оценок
+    return sum(flat(grades))
 
 
 def maximum(grades):
-    # TODO
-    pass
+    # Вернуть максимальную оценку
+    return max(flat(grades))
 
 
 def count_fives(grades):
-    # TODO
-    pass
+    # Посчитать количество пятёрок
+    return sum(1 for grade in flat(grades) if grade == 5)
 
 
 def averages(grades):
-    # TODO
-    pass
+    # Вернуть средние оценки каждого студента
+    return [sum(student) / len(student) for student in grades]
 
 
 if __name__ == "__main__":

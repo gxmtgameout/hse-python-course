@@ -12,28 +12,31 @@
 
 
 def add_price(cart, price):
-    # TODO
-    pass
+    # Добавить новую цену в конец корзины
+    cart.append(price)
+    return cart
 
 
 def remove_first(cart):
-    # TODO
-    pass
+    # Удалить первый элемент
+    cart.pop(0)
+    return cart
 
 
 def sorted_cart(cart):
-    # TODO
-    pass
+    # Отсортировать по возрастанию
+    cart.sort()
+    return cart
 
 
 def copy_cart(cart):
-    # TODO
-    pass
+    # Вернуть копию корзины
+    return cart.copy()
 
 
 def discounted(cart):
-    # TODO
-    pass
+    # Скидка 10% на каждую цену
+    return [x * 0.9 for x in cart]
 
 
 if __name__ == "__main__":

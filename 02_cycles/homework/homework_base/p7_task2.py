@@ -13,28 +13,29 @@
 
 
 def snapshots(n):
-    # TODO
-    pass
+    # Значения от 0 до n включительно
+    return list(range(n + 1))
 
 
 def multiples_of_three(n):
-    # TODO
-    pass
+    # Значения, кратные 3
+    return [x for x in range(n + 1) if x % 3 == 0]
 
 
 def reversed_snapshots(n):
-    # TODO
-    pass
+    # Значения от n до 0
+    return list(range(n, -1, -1))
 
 
 def squares(n):
-    # TODO
-    pass
+    # Квадраты значений
+    return [x ** 2 for x in range(n + 1)]
 
 
 def sum_multiples_of_five(n):
-    # TODO
-    pass
+    # Сумма значений, кратных 5
+    return sum(x for x in range(n + 1) if x % 5 == 0)
+
 
 
 if __name__ == "__main__":

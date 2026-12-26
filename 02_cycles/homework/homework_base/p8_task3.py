@@ -19,32 +19,70 @@
 
 def next_task(tasks: list[tuple[int, int, str]]) -> tuple[int, str]:
     """Самый важный id и описание."""
-    # TODO: реализовать
-    pass
+
+    if not tasks:
+        return (None, None)
+
+    best = tasks[0]
+
+    for task in tasks:
+        if (task[1], task[0]) < (best[1], best[0]):
+            best = task
+
+    return (best[0], best[2])
 
 
 def execution_order(tasks: list[tuple[int, int, str]]) -> list[int]:
     """Порядок выполнения: сортировка по (приоритет, id), собрать через while."""
-    # TODO: реализовать
-    pass
+
+    sorted_tasks = sorted(tasks, key=lambda x: (x[1], x[0]))
+
+    result = []
+    i = 0
+
+    while i < len(sorted_tasks):
+        result.append(sorted_tasks[i][0])
+        i += 1
+
+    return result
 
 
 def priority_counts(tasks: list[tuple[int, int, str]]) -> dict[int, int]:
     """Сколько задач на каждый приоритет."""
-    # TODO: реализовать
-    pass
+
+    counts = {}
+
+    for task in tasks:
+        priority = task[1]
+
+        if priority in counts:
+            counts[priority] += 1
+        else:
+            counts[priority] = 1
+
+    return counts
 
 
 def first_urgent(tasks: list[tuple[int, int, str]]) -> tuple[int | None, str | None]:
     """Первая задача со словом 'urgent' в описании."""
-    # TODO: реализовать
-    pass
+
+    for task_id, priority, description in tasks:
+        if "urgent" in description:
+            return (task_id, description)
+
+    return (None, None)
 
 
 def descriptions_upto(tasks: list[tuple[int, int, str]], threshold: int) -> list[str]:
     """Описания задач с приоритетом <= threshold в исходном порядке."""
-    # TODO: реализовать
-    pass
+
+    result = []
+
+    for index, task in enumerate(tasks):
+        if task[1] <= threshold:
+            result.append(task[2])
+
+    return result
 
 
 # ============================================================
